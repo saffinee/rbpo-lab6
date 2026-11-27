@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: parking-lab6
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+server:
+  port: 8443
+  ssl:
+    enabled: true
+    key-store: file:certs/private/parking-server.p12
+    key-store-type: PKCS12
+    key-store-password: ${TLS_KEYSTORE_PASSWORD}
+    key-alias: parking-server
+    enabled-protocols: TLSv1.3,TLSv1.2
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+jwt:
+  secret: ${JWT_SECRET}
